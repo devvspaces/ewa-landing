@@ -2,6 +2,25 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import appleAppSiteAssociation from "./well-known/apple-app-site-association?raw";
+import assetLinks from "./well-known/assetlinks.json?raw";
+
+// Served here rather than from public/: Nitro labels extensionless static files
+// text/plain, and Apple requires application/json.
+const WELL_KNOWN_FILES: Record<string, string> = {
+  "/.well-known/apple-app-site-association": appleAppSiteAssociation,
+  "/.well-known/assetlinks.json": assetLinks,
+};
+
+function serveWellKnownFile(request: Request): Response | undefined {
+  if (request.method !== "GET" && request.method !== "HEAD") return undefined;
+  const body = WELL_KNOWN_FILES[new URL(request.url).pathname];
+  if (body === undefined) return undefined;
+  return new Response(request.method === "HEAD" ? null : body, {
+    status: 200,
+    headers: { "content-type": "application/json" },
+  });
+}
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -46,6 +65,9 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const wellKnownResponse = serveWellKnownFile(request);
+    if (wellKnownResponse) return wellKnownResponse;
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

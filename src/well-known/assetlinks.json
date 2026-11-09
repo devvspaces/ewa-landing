@@ -1,0 +1,22 @@
+[
+  {
+    "relation": ["delegate_permission/common.get_login_creds"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ewa.ewaandroid",
+      "sha256_cert_fingerprints": [
+        "28:8B:65:86:68:0B:02:AB:31:B4:A0:D8:47:9C:40:48:D1:46:BD:BC:1F:6B:89:82:9D:7C:69:00:8C:42:BE:AD"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.get_login_creds"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ewabiz.ewabizandroid",
+      "sha256_cert_fingerprints": [
+        "D1:DE:DA:5C:0E:1F:08:0B:86:50:03:D4:9F:D8:95:BB:5F:48:D2:2B:86:6B:27:18:C0:05:B5:CD:2A:BA:37:0B"
+      ]
+    }
+  }
+]
