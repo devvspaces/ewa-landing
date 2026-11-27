@@ -4,5 +4,11 @@
       "MWZKKBFB2F.com.ewa.ios",
       "MWZKKBFB2F.com.ewabiz.ios"
     ]
+  },
+  "applinks": {
+    "details": [
+      { "appIDs": ["MWZKKBFB2F.com.ewa.ios"], "components": [{ "/": "/app" }, { "/": "/app/*" }] },
+      { "appIDs": ["MWZKKBFB2F.com.ewabiz.ios"], "components": [{ "/": "/biz" }, { "/": "/biz/*" }] }
+    ]
   }
 }

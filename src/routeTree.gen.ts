@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as BizRouteImport } from './routes/biz'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProsRouteImport } from './routes/pros'
@@ -19,6 +21,16 @@ import { Route as TermsRouteImport } from './routes/terms'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BizRoute = BizRouteImport.update({
+  id: '/biz',
+  path: '/biz',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -49,6 +61,8 @@ const TermsRoute = TermsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRoute
+  '/biz': typeof BizRoute
   '/faq': typeof FaqRoute
   '/privacy': typeof PrivacyRoute
   '/pros': typeof ProsRoute
@@ -57,6 +71,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/app': typeof AppRoute
+  '/biz': typeof BizRoute
   '/faq': typeof FaqRoute
   '/privacy': typeof PrivacyRoute
   '/pros': typeof ProsRoute
@@ -66,6 +82,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRoute
+  '/biz': typeof BizRoute
   '/faq': typeof FaqRoute
   '/privacy': typeof PrivacyRoute
   '/pros': typeof ProsRoute
@@ -74,15 +92,41 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/faq' | '/privacy' | '/pros' | '/sms-opt-in' | '/terms'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/biz'
+    | '/faq'
+    | '/privacy'
+    | '/pros'
+    | '/sms-opt-in'
+    | '/terms'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/faq' | '/privacy' | '/pros' | '/sms-opt-in' | '/terms'
+  to:
+    | '/'
+    | '/app'
+    | '/biz'
+    | '/faq'
+    | '/privacy'
+    | '/pros'
+    | '/sms-opt-in'
+    | '/terms'
   id:
-    '__root__' | '/' | '/faq' | '/privacy' | '/pros' | '/sms-opt-in' | '/terms'
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/biz'
+    | '/faq'
+    | '/privacy'
+    | '/pros'
+    | '/sms-opt-in'
+    | '/terms'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRoute
+  BizRoute: typeof BizRoute
   FaqRoute: typeof FaqRoute
   PrivacyRoute: typeof PrivacyRoute
   ProsRoute: typeof ProsRoute
@@ -97,6 +141,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/biz': {
+      id: '/biz'
+      path: '/biz'
+      fullPath: '/biz'
+      preLoaderRoute: typeof BizRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -139,6 +197,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRoute,
+  BizRoute: BizRoute,
   FaqRoute: FaqRoute,
   PrivacyRoute: PrivacyRoute,
   ProsRoute: ProsRoute,
